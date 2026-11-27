@@ -3,76 +3,81 @@
 //Pins connected to arduino and lcd : RS, E, D4, D5, d6, d7
 LiquidCrystal lcd(12,11,5,4,3,2);
 
-//myarrow
-byte upArrow[8] = {
+//myarrows
+
+//top left piece
+byte topLeft[8] = {
+  B00000,
+  B00000,
+  B00000,
+  B00001,
+  B00011,
+  B00111,
+  B01111,
+  B11111
+};
+
+//top middle
+byte topMiddle[8] = {
   B00100,
   B01110,
-  B10101,
-  B00100,
-  B00100,
-  B00100,
-  B00100,
-  B00000
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111,
+  B11111
 };
 
-byte downArrow[8] = {
-  B00100,
-  B00100,
-  B00100,
-  B00100,
-  B10101,
+byte topRight[8] = {
+  B00000,
+  B00000,
+  B00000,
+  B10000,
+  B11000,
+  B11100,
+  B11110,
+  B11111
+};
+
+byte bottomMiddle[8] = {
   B01110,
-  B00100,
-  B00000
+  B01110,
+  B01110,
+  B01110,
+  B01110,
+  B01110,
+  B01110,
+  B01110
 };
 
-byte leftArrow[8] = {
-  B00100,
-  B01000,
-  B11111,
-  B01000,
-  B00100,
-  B00000,
-  B00000,
-  B00000
-};
 
-byte rightArrow[8] = {
-  B00100,
-  B00010,
-  B11111,
-  B00010,
-  B00100,
-  B00000,
-  B00000,
-  B00000
-};
+
 
 void setup() {
   //sets up display, stores arrow in lcd custom char slot and calls function.
-  lcd.createChar(1, downArrow);
-  lcd.createChar(2, leftArrow);
-  lcd.createChar(3, rightArrow);
+  lcd.begin(16,2);
+  lcd.clear();
+  lcd.createChar(0, topLeft);
+  lcd.createChar(1, topMiddle);
+  lcd.createChar(2, topRight);
+  lcd.createChar(3, bottomMiddle);
+  showUpArrow();
  
 }
 
+
 void loop() {
-  showArrow(0);  // Up
-  delay(2000);
-
-  showArrow(1);  // Down
-  delay(2000);
-
-  showArrow(2);  // Left
-  delay(2000);
-
-  showArrow(3);  // Right
-  delay(2000);
 
 }
 
 //up arrow function
-void showArrow(byte arrowNumber) {
-  lcd.setCursor(0, 0);
-  lcd.write(arrowNumber);
+void showUpArrow() {
+  lcd.setCursor(6,0);
+  lcd.write(byte(0));
+  lcd.write(byte(1));
+  lcd.write(byte(2));
+
+  lcd.setCursor(7, 1);
+  lcd.write(byte(3));
 }
