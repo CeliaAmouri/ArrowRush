@@ -1,25 +1,76 @@
+const int joystickX = A0;
+const int joystickY = A1;
+
+//Direction numbers for comparisons
+const int up = 0;
+const int down = 1;
+const int left =2;
+const int right = 3;
+const int center = -1; 
+
+int correct = 0;
+int wrong = 0;
 
 
 void setup() {
   lcd.begin(16, 2);
 
-  showUpArrow();
+  Serial.begin(9600);
 }
 //seting up rando arrow loop
 void loop() {
-  int direction =random(0,4);
+  int arrowDirection =random(0,4);
+  displayDirection(arrowDirection);
 
-  if(direction == 0) {
-    showUpArrow();
-  } else if (direction == 1){
-    showDownArrow();
-  } else if (direction == 2){
-    showLeftArrow();
-  } else if (direction == 3){
-    showRightArrow();
+  int playerDirection = center;
+
+  while (playerDirection == center) {
+    playerDirection = readJoystick();
   }
 
-  delay(2000);
+  if (playerDirection  == arrowDirection) {
+    Serial.println("CORRECT");
+    correct += 1;
+  } else {
+    Serial.println("WRONG");
+    wrong += 1;
+  }
+
+  while ( readJoystick() != center) {
+  }
+
   lcd.clear();
   delay(500);
+}
+
+void displayDirection(int direction) {
+  if (direction == up) {
+    showUpArrow();
+  } else if (direction == down) {
+    showDownArrow();
+  } else if (direction == left) {
+    showLeftArrow();
+  } else if (direction == right) {
+    showRightArrow();
+  }
+}
+
+
+
+int readJoystick() {
+  int xValue = analogRead(joystickX);
+  int yValue = analogRead(joystickY);
+
+   if (xValue < 300){
+    return left;
+  } else if (xValue > 700){
+    return right;
+  } else if (yValue < 300){
+    return up;
+  } else if (yValue > 700){
+    return down;
+  } else {
+    return center;
+  }
+
 }
