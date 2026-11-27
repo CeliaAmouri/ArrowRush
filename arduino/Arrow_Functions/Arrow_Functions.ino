@@ -157,30 +157,6 @@ byte rightBottom[8] = {
 
 
 
-void setup() {
-  //sets up display, stores arrow in lcd custom char slot and calls function.
-  lcd.begin(16,2);
-  lcd.clear();
-
-  lcd.createChar(3, bottomMiddle);
-  
-}
-
-//looping arrows
-void loop() {
-  showUpArrow();
-  delay(2000);
-  showDownArrow();
-  delay(2000);
-  showLeftArrow();
-  delay(2000);
-  showRightArrow();
-  delay(2000);
-  
-}
-
-
-
 
 //up arrow function
 void showUpArrow() {
