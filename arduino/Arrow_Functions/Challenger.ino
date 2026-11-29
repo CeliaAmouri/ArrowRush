@@ -11,9 +11,9 @@ const int right = 3;
 const int center = -1; 
 
 //length of Challenger mode
-const unsigned long gamelength = 75000;
+const unsigned long gameLength = 75000;
 
-const unsigned long gaplength = 500;
+const unsigned long gapLength = 500;
 
 
 int correct = 0;
@@ -33,33 +33,91 @@ const int showingArrow = 0;
 const int gap = 1;
 const int Game_Over = 2;
 
+int gameState = showingArrow;
+
 void setup() {
   lcd.begin(16, 2);
   Serial.begin(9600);
+  lcd.clear();
+  delay(4000);
+  gameStart = millis();
+  startArrow();
 }
 
 //seting up rando arrow loop
-void loop() {
+void loop() { 
+
+  unsigned long now = millis();
+  
+  if(gameState != Game_Over && now - gameStart >= gameLength) {
+    if(gameState == showingArrow) {
+      missed += 1;
+    }
+  
+  endGame();
+  return;
+  }
+
+  if (gameState == showingArrow) {
+    checkArrow(now);
+  
+  }else if (gameState == gap) {
+    if (readJoystick() == center) {
+      joystickReady = true;
+    }
+
+    if(now- gapStart >= gapLength){
+      startArrow();
+    }
+  }
+}
+
+
+
+void startArrow() {
+  unsigned long elapsed = millis() - gameStart;
+
+  if(elapsed < 15000) {
+    responseLimit = 4000;
+  } else if ( elapsed < 30000) {
+      responseLimit = 3000;
+  }  else if ( elapsed < 45000) {
+      responseLimit = 2000;
+  } else if ( elapsed < 60000) {
+       responseLimit = 1500;
+  } else {
+    responseLimit = 1000;
+  }
   
   arrowDirection = random(0,4);
   displayDirection(arrowDirection);
 
-  unsigned long arrowstart = millis();
-  bool answered = false;
+  arrowStart = millis();
+  gameState =showingArrow;
 
-  while((millis() - arrowstart) < responselimit && !answered){
-    
-    int playerDirection = readJoystick();
-    
-    if (playerDirection == center){
-      joystickReady = true;
+  Serial.print("Arrow time limits: ");
+  Serial.print(responseLimit);
+  Serial.println(" ms");
+}
 
-    }else if (joystickReady){
+
+
+void checkArrow( unsigned long now) {
+  int playerDirection = readJoystick();
+
+  if(playerDirection == center) {
+    joystickReady = true;
+  }
+    if (now - arrowStart >= responseLimit){
+    Serial.println("MISS");
+    missed += 1;
+    tone(buzzer, 700, 250);
+    startGap();
+
+    } else if (playerDirection != center && joystickReady) {
       joystickReady = false;
-      answered = true;
 
-
-    if (playerDirection  == arrowDirection) {
+      if (playerDirection  == arrowDirection) {
       Serial.println("CORRECT");
       correct += 1;
 
@@ -68,23 +126,14 @@ void loop() {
       wrong += 1;
       tone(buzzer, 700, 250);
     }
-  }}
+    startGap();
+  } 
+}
 
-  if (!answered) {
-    Serial.println("MISS");
-    missed += 1;
-    tone(buzzer, 700, 250);
-  }
-
-  Serial.print("Correct: ");
-  Serial.print(correct);
-  Serial.print("  Mistakes: ");
-  Serial.print(wrong);
-  Serial.print("  Misses: ");
-  Serial.println(missed);
-
+void startGap() {
   lcd.clear();
-  delay(500);
+  gapStart = millis();
+  gameState = gap;
 }
 
 void displayDirection(int direction) {
@@ -116,5 +165,22 @@ int readJoystick() {
   } else {
     return center;
   }
-
 }
+
+
+void endGame() {
+  gameState = Game_Over;
+
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("GAME OVER");
+
+  Serial.println("Game over"); 
+  Serial.print("Correct: ");
+  Serial.print(correct);
+  Serial.print("  Wrong: ");
+  Serial.print(wrong);
+  Serial.print("  Missed: ");
+  Serial.println(missed);
+}
+
