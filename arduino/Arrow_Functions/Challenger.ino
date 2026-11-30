@@ -1,5 +1,10 @@
 const int joystickX = A0;
 const int joystickY = A1;
+const int joystickButton = 7;
+
+const int Menu = 0;
+const int Challenger = 1;
+const int freeStyle = 2;
 
 const int buzzer = 8;
 
@@ -35,17 +40,96 @@ const int Game_Over = 2;
 
 int gameState = showingArrow;
 
+int currentMode = Menu;
+int selectedMode =1;
+
 void setup() {
   lcd.begin(16, 2);
   Serial.begin(9600);
-  lcd.clear();
-  delay(4000);
-  gameStart = millis();
-  startArrow();
+  pinMode(joystickButton, INPUT_PULLUP);
+  
+  showMenu();
+
+  
 }
 
-//seting up rando arrow loop
-void loop() { 
+void loop() {
+  if (currentMode == Menu){
+  checkMenu();
+}else if (currentMode == Challenger){
+  runChallenger();
+}else if(currentMode == freeStyle){
+  runFreeStyle();
+  }
+}
+
+
+void showMenu() {
+  lcd.clear();
+  lcd.setCursor(0,0);
+  if(selectedMode == 1){
+    lcd.print(">Challenger");
+  }else {
+    lcd.print(" Challeneger");
+  }
+  
+  lcd.setCursor(0,1);
+  if (selectedMode == 2) {
+    lcd.print(">Free Style");
+  }else {
+    lcd.print(" Free Style");
+  }
+}
+
+void checkMenu() {
+  int direction = readJoystick();
+
+  if( direction == center){
+    joystickReady = true;
+  }
+
+  if(joystickReady && direction == up){
+    selectedMode = 1;
+    joystickReady = false;
+    showMenu();
+
+  }else if (joystickReady && direction == down){
+    selectedMode = 2;
+    joystickReady = false;
+    showMenu();
+  }
+
+  if(digitalRead(joystickButton)== LOW){
+    if(selectedMode == 1){
+      currentMode = Challenger;
+
+      correct = 0;
+      wrong = 0;
+      missed = 0;
+      joystickReady = false;
+      gameStart = millis();
+      startArrow();
+    }
+    
+     else if (selectedMode == 2){
+      currentMode = freeStyle;
+
+      correct = 0;
+      joystickReady = false;
+
+      arrowDirection = random(0,4);
+      displayDirection(arrowDirection);
+
+      arrowStart = millis();
+      gameState = showingArrow;
+
+    }
+  }
+}
+
+
+//run challe berg game mode
+void runChallenger() { 
 
   unsigned long now = millis();
   
@@ -185,25 +269,55 @@ void endGame() {
 }
 
 //free style plqy
-void Free_Mode() {
+void runFreeStyle() {
 
-  arrowDirection = random(0,4);
-  displayDirection(arrowDirection);
+  unsigned long now = millis();
+
+  if(gameState ==showingArrow){
   int playerDirection = readJoystick();
+   
 
   if(playerDirection == center) {
     joystickReady = true;
   }
-      if (playerDirection  == arrowDirection) {
-      Serial.println("CORRECT");
-      fcorrect += 1;
+      bool missedArrow = now - arrowStart >= 3000;
+      bool moved = playerDirection != center && joystickReady;
 
-    } else {
-      tone(buzzer, 700, 250);
-      lcd.clear();
-      lcd.setCursor(0,0);
-      lcd.print("GAME OVER! YOU GOT: "+fcorrect);
-      return;
+      if(missedArrow || moved){
+         if (!missedArrow && playerDirection  == arrowDirection) {
+            Serial.println("CORRECT");
+            correct += 1;
+            joystickReady = false;
+            startGap();
+ 
+          }else {
+            Serial.println(missedArrow ? "Miss" : "Wrong");
+            tone(buzzer, 700, 250);
+            gameState = Game_Over;
+
+            lcd.clear();
+            lcd.setCursor(0,0);
+            lcd.print("GAME OVER!" );
+
+            lcd.setCursor(0,1);
+            lcd.print("Score: ");
+            lcd.print(correct);
+            
+      }
+    } 
+  } else if (gameState == gap){
+    if(readJoystick() == center){
+      joystickReady = true;
     }
-}
+
+    if(now - gapStart >= gapLength){
+       arrowDirection = random(0,4);
+      displayDirection(arrowDirection);
+      arrowStart = millis();
+      gameState = showingArrow;
+    }
+  }
+      
+ }
+
 
