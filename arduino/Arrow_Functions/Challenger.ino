@@ -1,3 +1,12 @@
+const int trigPin = 9;
+const int echoPin = 10;
+
+const int waiting = 4;
+const int welcomeMessage = 5;
+
+unsigned long lastDistanceCheck = 0;
+unsigned long welcomeStart = 0;
+
 const int joystickX = A0;
 const int joystickY = A1;
 const int joystickButton = 7;
@@ -41,7 +50,7 @@ const int Game_Over = 2;
 
 int gameState = showingArrow;
 
-int currentMode = playerMenu;
+int currentMode = waiting;
 int selectedMode =1;
 int selectedPlayer = 1;
 bool buttonReady = false;
@@ -51,11 +60,26 @@ void setup() {
   Serial.begin(9600);
   pinMode(joystickButton, INPUT_PULLUP);
   
-  showPlayerMenu();
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Waiting...");
 }
 
 void loop() {
-  if (currentMode == playerMenu){
+  if (currentMode == waiting){
+    checkForPlayer();
+  
+  }else if (currentMode == welcomeMessage) {
+    if(millis() - welcomeStart >= 2000){
+      currentMode = playerMenu;
+      showPlayerMenu();
+    }
+  
+  
+  }else if (currentMode == playerMenu){
   checkPlayerMenu();
 
 }else if (currentMode == Menu) {
@@ -386,8 +410,42 @@ void runFreeStyle() {
       arrowStart = millis();
       gameState = showingArrow;
     }
+  }    
+ }
+
+ void checkForPlayer () {
+  if (millis() - lastDistanceCheck < 200){
+    return;
   }
-      
+
+  lastDistanceCheck = millis();
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  unsigned long duration = pulseIn(echoPin, HIGH, 30000);
+
+  if (duration == 0) {
+    return;
+  }
+
+  float distance = duration * 0.0343 /2;
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.print(" cm");
+
+  if(distance <= 30) {
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print("WANT TO PLAY?");
+
+    welcomeStart = millis();
+    currentMode = welcomeMessage;
+  }
  }
 
 
