@@ -5,6 +5,7 @@ const int joystickButton = 7;
 const int Menu = 0;
 const int Challenger = 1;
 const int freeStyle = 2;
+const int playerMenu = 3;
 
 const int buzzer = 8;
 
@@ -40,24 +41,29 @@ const int Game_Over = 2;
 
 int gameState = showingArrow;
 
-int currentMode = Menu;
+int currentMode = playerMenu;
 int selectedMode =1;
+int selectedPlayer = 1;
+bool buttonReady = false;
 
 void setup() {
   lcd.begin(16, 2);
   Serial.begin(9600);
   pinMode(joystickButton, INPUT_PULLUP);
   
-  showMenu();
-
-  
+  showPlayerMenu();
 }
 
 void loop() {
-  if (currentMode == Menu){
+  if (currentMode == playerMenu){
+  checkPlayerMenu();
+
+}else if (currentMode == Menu) {
   checkMenu();
+
 }else if (currentMode == Challenger){
   runChallenger();
+
 }else if(currentMode == freeStyle){
   runFreeStyle();
   }
@@ -81,6 +87,63 @@ void showMenu() {
   }
 }
 
+void showPlayerMenu(){
+  lcd.clear();
+
+  lcd.setCursor(0,0);
+  lcd.print("Select player: ");
+  
+  lcd.setCursor(0,1);
+  lcd.print(">Player ");
+  lcd.print(selectedPlayer);
+}
+
+
+void checkPlayerMenu() {
+  int direction = readJoystick();
+
+  if(direction == center) {
+    joystickReady = true;
+  }
+
+  if(joystickReady && direction == up){
+  selectedPlayer -=1;
+
+    if (selectedPlayer<1){
+      selectedPlayer = 4;
+    }
+
+  joystickReady = false;
+  showPlayerMenu();
+  
+
+  }else if (joystickReady && direction == down) {
+    selectedPlayer += 1;
+    
+    if(selectedPlayer >4){
+    selectedPlayer =1;
+  }
+
+  joystickReady = false;
+  showPlayerMenu();
+  }
+
+  if (digitalRead(joystickButton)==HIGH){
+    buttonReady = true;
+  }
+
+  if(digitalRead(joystickButton)== LOW && buttonReady){
+    buttonReady = false;
+
+    Serial.print("Selected player: ");
+    Serial.println(selectedPlayer);
+
+    currentMode = Menu;
+    joystickReady = false;
+    showMenu();
+  }
+}
+
 void checkMenu() {
   int direction = readJoystick();
 
@@ -94,12 +157,19 @@ void checkMenu() {
     showMenu();
 
   }else if (joystickReady && direction == down){
+
     selectedMode = 2;
     joystickReady = false;
     showMenu();
   }
 
-  if(digitalRead(joystickButton)== LOW){
+  if(digitalRead(joystickButton) == HIGH){
+    buttonReady = true;
+  }
+
+  if(digitalRead(joystickButton)== LOW && buttonReady){
+    buttonReady = false;
+
     if(selectedMode == 1){
       currentMode = Challenger;
 
@@ -162,15 +232,15 @@ void startArrow() {
   unsigned long elapsed = millis() - gameStart;
 
   if(elapsed < 15000) {
-    responseLimit = 4000;
+    responseLimit = 3000;
   } else if ( elapsed < 30000) {
-      responseLimit = 3000;
-  }  else if ( elapsed < 45000) {
       responseLimit = 2000;
+  }  else if ( elapsed < 45000) {
+      responseLimit = 1000;
   } else if ( elapsed < 60000) {
-       responseLimit = 1500;
+       responseLimit = 700;
   } else {
-    responseLimit = 1000;
+    responseLimit = 500;
   }
   
   arrowDirection = random(0,4);
