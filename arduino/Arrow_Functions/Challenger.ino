@@ -18,6 +18,7 @@ const int playerMenu = 3;
 
 const int buzzer = 8;
 
+
 //Direction numbers for comparisons
 const int up = 0;
 const int down = 1;
@@ -55,13 +56,28 @@ int selectedMode =1;
 int selectedPlayer = 1;
 bool buttonReady = false;
 
+
+const int lightSensor = A2;
+
+const int lightMessage = 6;
+
+bool lightIsDark = false;
+unsigned long lastLightCheck = 0;
+unsigned long lightMessageStart = 0;
+
+int previousMode;
+
+
 void setup() {
   lcd.begin(16, 2);
   Serial.begin(9600);
+  pinMode(echoPin, INPUT);
   pinMode(joystickButton, INPUT_PULLUP);
   
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
+
+  lightIsDark = analogRead(lightSensor) < 100;
 
   lcd.clear();
   lcd.setCursor(0, 0);
@@ -69,6 +85,8 @@ void setup() {
 }
 
 void loop() {
+  checkLight();
+
   if (currentMode == waiting){
     checkForPlayer();
   
@@ -90,7 +108,24 @@ void loop() {
 
 }else if(currentMode == freeStyle){
   runFreeStyle();
+  
+}else if (currentMode == lightMessage) {
+  if (millis() - lightMessageStart >= 2000) {
+    currentMode = previousMode;
+
+    if (currentMode == waiting ) {
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Waiting...");
+   
+    }else if (currentMode ==playerMenu) {
+      showPlayerMenu();
+    
+    }else if ( currentMode == Menu){
+      showMenu();
+    }
   }
+}
 }
 
 
@@ -448,4 +483,44 @@ void runFreeStyle() {
   }
  }
 
+void checkLight() {
 
+  if(millis() - lastLightCheck < 200) {
+    return;
+  }
+  lastLightCheck = millis();
+
+  int lightValue = analogRead(lightSensor);
+
+  bool canShowMessage = 
+  currentMode == waiting ||
+  currentMode == playerMenu ||
+  currentMode == Menu;
+
+  if(!lightIsDark && lightValue < 100){
+    lightIsDark = true;
+
+    if(canShowMessage){
+      previousMode = currentMode;
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Woah, night owl!");
+
+      lightMessageStart = millis();
+      currentMode = lightMessage;
+    }
+
+  }else if (lightIsDark && lightValue > 150) {
+    lightIsDark = false;
+
+    if (canShowMessage) {
+      previousMode = currentMode;
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Ow! My eyes!");
+
+      lightMessageStart = millis();
+      currentMode = lightMessage;
+    }
+  }
+}
