@@ -1,5 +1,85 @@
 [
     {
+        "id": "57b8cd761986566f",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b24583ae05545f71",
+        "type": "serial in",
+        "z": "57b8cd761986566f",
+        "name": "serial in",
+        "serial": "2213a0ac14112806",
+        "x": 90,
+        "y": 440,
+        "wires": [
+            [
+                "13c2d77e40a5d4bf",
+                "cca6f2aad8b7f086",
+                "531fcfb13b57ac60",
+                "1340cac7d069e756"
+            ]
+        ]
+    },
+    {
+        "id": "748f0c9536c0d881",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "13c2d77e40a5d4bf",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "GetDistance",
+        "func": "let text = String(msg.payload).trim();\n\nlet match = text.match(/^Distance: (\\d+(?:\\.\\d+)?) cm$/);\n\nif (match === null) {\n    return null;\n}\n\nmsg.payload = Number(match[1]);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 360,
+        "wires": [
+            [
+                "748f0c9536c0d881",
+                "8ae77c7358438fb5"
+            ]
+        ]
+    },
+    {
+        "id": "cca6f2aad8b7f086",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 240,
+        "y": 540,
+        "wires": []
+    },
+    {
         "id": "8ae77c7358438fb5",
         "type": "ui_gauge",
         "z": "57b8cd761986566f",
@@ -28,11 +108,279 @@
         "wires": []
     },
     {
+        "id": "531fcfb13b57ac60",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "ProcessStats",
+        "func": "let text= String(msg.payload).trim();\n\nlet match = text.match(/^LIVE,([1-4]),CHALLENGER,(\\d+),(\\d+),(\\d+)$/);\n\nif (match === null) {\n    return null;\n}\n\nmsg.payload = {\n    player : Number(match[1]),\n    correct : Number(match[2]),\n    wrong : Number(match[3]),\n    missed : Number(match[4])\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 640,
+        "wires": [
+            [
+                "b0e00b1e174cc0f7",
+                "c204cf1641380eb0",
+                "88a54cb1251bb35f",
+                "2a81e335881498e3"
+            ]
+        ]
+    },
+    {
+        "id": "b0e00b1e174cc0f7",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "c204cf1641380eb0",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Get Correct Count",
+        "func": "msg.payload = msg.payload.correct;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 700,
+        "wires": [
+            [
+                "ea305232cf351e3d"
+            ]
+        ]
+    },
+    {
+        "id": "ea305232cf351e3d",
+        "type": "ui_text",
+        "z": "57b8cd761986566f",
+        "group": "d2c7fd23f54669c2",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Correct",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 580,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "88a54cb1251bb35f",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Get wrong count",
+        "func": "msg.payload = msg.payload.wrong;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 760,
+        "wires": [
+            [
+                "8464a8a0d29b10b3"
+            ]
+        ]
+    },
+    {
+        "id": "8464a8a0d29b10b3",
+        "type": "ui_text",
+        "z": "57b8cd761986566f",
+        "group": "d2c7fd23f54669c2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Wrong",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 510,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "2a81e335881498e3",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Get missed count",
+        "func": "msg.payload = msg.payload.missed;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 820,
+        "wires": [
+            [
+                "ac6a6eaa2f2621bc"
+            ]
+        ]
+    },
+    {
+        "id": "ac6a6eaa2f2621bc",
+        "type": "ui_text",
+        "z": "57b8cd761986566f",
+        "group": "d2c7fd23f54669c2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Missed",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 580,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "1340cac7d069e756",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "ProcessResults",
+        "func": "let text = String(msg.payload).trim();\n\nlet match = text.match(/^END,([1-4]),CHALLENGER,(\\d+),(\\d+),(\\d+)$/);\n\nif (match === null){\n    return null;\n}\n\nmsg.payload = {\n    player: Number(match[1]),\n    mode: \"CHALLENGER\",\n    correct: Number(match[2]),\n    wrong: Number(match[3]),\n    missed: Number(match[4]),\n    finishedAt : new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 180,
+        "y": 880,
+        "wires": [
+            [
+                "b376cb7dd1d80216",
+                "debe510819154cb9"
+            ]
+        ]
+    },
+    {
+        "id": "b376cb7dd1d80216",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "debe510819154cb9",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "StartHistory",
+        "func": "msg.payload = JSON.stringify(msg.payload) + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 1020,
+        "wires": [
+            [
+                "618de3f6ca39d7e2"
+            ]
+        ]
+    },
+    {
+        "id": "618de3f6ca39d7e2",
+        "type": "file",
+        "z": "57b8cd761986566f",
+        "name": "game-history",
+        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\game-history.jsonl",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 450,
+        "y": 1020,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2213a0ac14112806",
+        "type": "serial-port",
+        "name": "Arduino",
+        "serialport": "COM6",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
         "id": "495db6677028848f",
         "type": "ui_group",
         "name": "Sensors",
         "tab": "9613912bd0e66f54",
         "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d2c7fd23f54669c2",
+        "type": "ui_group",
+        "name": "ChallengerStats",
+        "tab": "9613912bd0e66f54",
+        "order": 2,
         "disp": true,
         "width": 6,
         "collapse": false,
@@ -47,10 +395,11 @@
         "hidden": false
     },
     {
-        "id": "bdaebdb8da5d9fe3",
+        "id": "e726572bb266cca2",
         "type": "global-config",
         "env": [],
         "modules": {
+            "node-red-node-serialport": "2.0.3",
             "node-red-dashboard": "3.6.6"
         }
     }
