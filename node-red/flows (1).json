@@ -29,7 +29,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 1",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -67,7 +67,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 2",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -135,7 +135,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 3",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -296,7 +296,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 4",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -345,6 +345,114 @@
         ]
     },
     {
+        "id": "f52bbd8d8eed6460",
+        "type": "inject",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 200,
+        "y": 1100,
+        "wires": [
+            [
+                "4c090be376e47c0e"
+            ]
+        ]
+    },
+    {
+        "id": "4c090be376e47c0e",
+        "type": "file in",
+        "z": "57b8cd761986566f",
+        "name": "HistoryReadings",
+        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\game-history.jsonl",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 420,
+        "y": 1100,
+        "wires": [
+            [
+                "4552ae1b7dd03a39"
+            ]
+        ]
+    },
+    {
+        "id": "4552ae1b7dd03a39",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "CalculateMovingAvergae",
+        "func": "let scores = {\n    1: [],\n    2: [],\n    3: [],\n    4: []\n};\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n\n    if (line.trim() === \"\") {\n        continue;\n    }\n\n    let game;\n\n    try {\n        game = JSON.parse(line);\n    } catch (error) {\n        continue;\n    }\n\n    if (game.mode !== \"CHALLENGER\" || !scores[game.player]) {\n        continue;\n    }\n\n    let total = game.correct + game.wrong + game.missed;\n\n    if (total > 0) {\n        let accuracy = game.correct / total * 100;\n        scores[game.player].push(accuracy);\n    }\n}\n\nlet averages = {};\n\nfor (let player = 1; player <= 4; player++) {\n    let recentGames = scores[player].slice(-5);\n\n    if (recentGames.length === 0) {\n        averages[player] = null;\n    } else {\n        let totalAccuracy = 0;\n\n        for (let accuracy of recentGames) {\n            totalAccuracy += accuracy;\n        }\n\n        averages[player] = totalAccuracy / recentGames.length;\n    }\n}\n\nmsg.payload = averages;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 1100,
+        "wires": [
+            [
+                "700fdced232b83f7",
+                "f11daeb85934bf73"
+            ]
+        ]
+    },
+    {
+        "id": "700fdced232b83f7",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "f11daeb85934bf73",
+        "type": "ui_template",
+        "z": "57b8cd761986566f",
+        "group": "d1314d7f53b41ade",
+        "name": "Leaderboard",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"Leaderboard\">\n    <h3>Challenger Leaderboard</h3>\n    <p>Average accuracy over each player's latest 5 games </p>\n\n    <div class=\"player-row\" ng-repeat=\"player in [1, 2, 3, 4]\">\n        <strong>Player {{player}}</strong>\n\n        <div class=\"bar-background\">\n            <div class=\"bar-fill\"\n                ng-style=\"{'width': (msg.payload[player]|| 0) + '%'}\">\n            </div>\n        </div>\n\n        <span ng-if=\"msg.payload && msg.payload[player] != null\">\n            {{msg.payload[player] | number:2}}%\n        </span>\n\n        <span ng-if=\"!msg.payload || msg.payload[player] == null\">\n                    No games yet\n        </span>\n    </div>\n</div>\n\n<style>\n    .Leaderboard {\n        padding : 16px;\n    }\n\n    .Leaderboard h3 {\n        margin: 0 0 8px;\n    }\n\n    .Leaderboard p {\n        margin: 0 0 16px;\n        font-size: 13px;\n    }\n\n    .player-row {\n        margin-bottom: 16px;\n    }\n\n    .bar-background {\n        height: 18px;\n        margin: 6px 0;\n        background: #d7dce5;\n        border-radius: 9px;\n        overflow: hidden;\n    }\n\n    .bar-fill {\n        height: 100%;\n        background: #4b7bec;\n        border-radius: 9px;\n    }\n</style>\n\n        ",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 450,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
         "id": "2213a0ac14112806",
         "type": "serial-port",
         "name": "Arduino",
@@ -387,6 +495,17 @@
         "className": ""
     },
     {
+        "id": "d1314d7f53b41ade",
+        "type": "ui_group",
+        "name": "Leaderboard",
+        "tab": "5ff1da66aad3cab4",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "9613912bd0e66f54",
         "type": "ui_tab",
         "name": "Live Game",
@@ -395,7 +514,15 @@
         "hidden": false
     },
     {
-        "id": "e726572bb266cca2",
+        "id": "5ff1da66aad3cab4",
+        "type": "ui_tab",
+        "name": "GameStats",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "1e28bdcd37c20a3c",
         "type": "global-config",
         "env": [],
         "modules": {
