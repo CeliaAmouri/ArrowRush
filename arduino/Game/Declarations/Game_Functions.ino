@@ -5,6 +5,7 @@ void runChallenger() {
   if(gameState != Game_Over && now - gameStart >= gameLength) {
     if(gameState == showingArrow) {
       missed += 1;
+      sendLiveStats();
     }
   
   endGame();
@@ -50,7 +51,8 @@ void runFreeStyle() {
  
           }else {
             Serial.println(missedArrow ? "Miss" : "Wrong");
-            tone(buzzer, 700, 250);
+            if(soundEnabled){
+            tone(buzzer, 700, 250);}
             gameState = Game_Over;
 
             lcd.clear();
@@ -60,6 +62,9 @@ void runFreeStyle() {
             lcd.setCursor(0,1);
             lcd.print("Score: ");
             lcd.print(correct);
+            delay(5000);
+            currentMode = waiting;
+            checkForPlayer();
             
       }
     } 
@@ -117,7 +122,9 @@ void checkArrow( unsigned long now) {
     Serial.println("MISS");
     missed += 1;
     sendLiveStats();
-    tone(buzzer, 700, 250);
+    if(soundEnabled) {
+      tone(buzzer, 700, 250);
+    }
     startGap();
 
     } else if (playerDirection != center && joystickReady) {
@@ -132,7 +139,9 @@ void checkArrow( unsigned long now) {
       Serial.println("WRONG");
       wrong += 1;
       sendLiveStats();
-      tone(buzzer, 700, 250);
+      if(soundEnabled) {
+        tone(buzzer, 700, 250);
+      }
     }
     startGap();
   } 
@@ -146,6 +155,9 @@ void endGame() {
   lcd.clear();
   lcd.setCursor(0,0);
   lcd.print("GAME OVER");
+  delay(5000);
+  currentMode = waiting;
+  checkForPlayer();
 
   Serial.println("Game over"); 
   Serial.print("Correct: ");

@@ -170,7 +170,7 @@ void showPlayerMenu(){
   Serial.print(distance);
   Serial.println(" cm");
 
-  if(distance <= 30) {
+  if(currentMode == waiting && distance <= 30) {
     lcd.clear();
     lcd.setCursor(0,0);
     lcd.print("WANT TO PLAY?");
@@ -199,7 +199,7 @@ void checkLight() {
   currentMode == playerMenu ||
   currentMode == Menu;
 
-  if(!lightIsDark && lightValue < 100){
+  if(!lightIsDark && lightValue < darkThreshold){
     lightIsDark = true;
 
     if(canShowMessage){
@@ -212,7 +212,7 @@ void checkLight() {
       currentMode = lightMessage;
     }
 
-  }else if (lightIsDark && lightValue > 150) {
+  }else if (lightIsDark && lightValue > darkThreshold+50) {
     lightIsDark = false;
 
     if (canShowMessage) {

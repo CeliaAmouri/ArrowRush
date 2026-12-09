@@ -1,0 +1,1256 @@
+[
+    {
+        "id": "57b8cd761986566f",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b24583ae05545f71",
+        "type": "serial in",
+        "z": "57b8cd761986566f",
+        "name": "serial in",
+        "serial": "2213a0ac14112806",
+        "x": 90,
+        "y": 440,
+        "wires": [
+            [
+                "13c2d77e40a5d4bf",
+                "cca6f2aad8b7f086",
+                "531fcfb13b57ac60",
+                "1340cac7d069e756",
+                "33fa92419cd6a76c",
+                "b1bc8cdb8b2a5f8e"
+            ]
+        ]
+    },
+    {
+        "id": "748f0c9536c0d881",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "13c2d77e40a5d4bf",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "GetDistance",
+        "func": "let text = String(msg.payload).trim();\n\nlet match = text.match(/^Distance: (\\d+(?:\\.\\d+)?) cm$/);\n\nif (match === null) {\n    return null;\n}\n\nmsg.payload = Number(match[1]);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 360,
+        "wires": [
+            [
+                "748f0c9536c0d881",
+                "8ae77c7358438fb5"
+            ]
+        ]
+    },
+    {
+        "id": "cca6f2aad8b7f086",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 2",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 260,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "8ae77c7358438fb5",
+        "type": "ui_gauge",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "group": "495db6677028848f",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Distance",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 420,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "531fcfb13b57ac60",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "ProcessStats",
+        "func": "let text= String(msg.payload).trim();\n\nlet match = text.match(/^LIVE,([1-4]),CHALLENGER,(\\d+),(\\d+),(\\d+)$/);\n\nif (match === null) {\n    return null;\n}\n\nmsg.payload = {\n    player : Number(match[1]),\n    correct : Number(match[2]),\n    wrong : Number(match[3]),\n    missed : Number(match[4])\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 640,
+        "wires": [
+            [
+                "b0e00b1e174cc0f7",
+                "c204cf1641380eb0",
+                "88a54cb1251bb35f",
+                "2a81e335881498e3"
+            ]
+        ]
+    },
+    {
+        "id": "b0e00b1e174cc0f7",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 3",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "c204cf1641380eb0",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Get Correct Count",
+        "func": "msg.payload = msg.payload.correct;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 700,
+        "wires": [
+            [
+                "ea305232cf351e3d"
+            ]
+        ]
+    },
+    {
+        "id": "ea305232cf351e3d",
+        "type": "ui_text",
+        "z": "57b8cd761986566f",
+        "group": "d2c7fd23f54669c2",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Correct",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 580,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "88a54cb1251bb35f",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Get wrong count",
+        "func": "msg.payload = msg.payload.wrong;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 760,
+        "wires": [
+            [
+                "8464a8a0d29b10b3"
+            ]
+        ]
+    },
+    {
+        "id": "8464a8a0d29b10b3",
+        "type": "ui_text",
+        "z": "57b8cd761986566f",
+        "group": "d2c7fd23f54669c2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Wrong",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 510,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "2a81e335881498e3",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Get missed count",
+        "func": "msg.payload = msg.payload.missed;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 820,
+        "wires": [
+            [
+                "ac6a6eaa2f2621bc"
+            ]
+        ]
+    },
+    {
+        "id": "ac6a6eaa2f2621bc",
+        "type": "ui_text",
+        "z": "57b8cd761986566f",
+        "group": "d2c7fd23f54669c2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Missed",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 580,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "1340cac7d069e756",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "ProcessResults",
+        "func": "let text = String(msg.payload).trim();\n\nlet match = text.match(/^END,([1-4]),CHALLENGER,(\\d+),(\\d+),(\\d+)$/);\n\nif (match === null){\n    return null;\n}\n\nmsg.payload = {\n    player: Number(match[1]),\n    mode: \"CHALLENGER\",\n    correct: Number(match[2]),\n    wrong: Number(match[3]),\n    missed: Number(match[4]),\n    finishedAt : new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 180,
+        "y": 880,
+        "wires": [
+            [
+                "b376cb7dd1d80216",
+                "debe510819154cb9"
+            ]
+        ]
+    },
+    {
+        "id": "b376cb7dd1d80216",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 4",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "debe510819154cb9",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "StartHistory",
+        "func": "msg.payload = JSON.stringify(msg.payload) + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 1020,
+        "wires": [
+            [
+                "618de3f6ca39d7e2"
+            ]
+        ]
+    },
+    {
+        "id": "618de3f6ca39d7e2",
+        "type": "file",
+        "z": "57b8cd761986566f",
+        "name": "game-history",
+        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\game-history.jsonl",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 450,
+        "y": 1020,
+        "wires": [
+            [
+                "a19e49a93f824038"
+            ]
+        ]
+    },
+    {
+        "id": "f52bbd8d8eed6460",
+        "type": "inject",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 1100,
+        "wires": [
+            [
+                "f636b036a7a6f13f"
+            ]
+        ]
+    },
+    {
+        "id": "4c090be376e47c0e",
+        "type": "file in",
+        "z": "57b8cd761986566f",
+        "name": "HistoryReadings",
+        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\game-history.jsonl",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 420,
+        "y": 1100,
+        "wires": [
+            [
+                "4552ae1b7dd03a39",
+                "a95c74ea99292090",
+                "951396f9811a0b6d",
+                "2ab5ca2d8149e32c"
+            ]
+        ]
+    },
+    {
+        "id": "4552ae1b7dd03a39",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "CalculateMovingAvergae",
+        "func": "let scores = {\n    1: [],\n    2: [],\n    3: [],\n    4: []\n};\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n\n    if (line.trim() === \"\") {\n        continue;\n    }\n\n    let game;\n\n    try {\n        game = JSON.parse(line);\n    } catch (error) {\n        continue;\n    }\n\n    if (game.mode !== \"CHALLENGER\" || !scores[game.player]) {\n        continue;\n    }\n\n    let resetTimes = flow.get(\"resetTimes\");\n\n    let resetAt = resetTimes ? resetTimes[game.player] : null;\n\n    if (resetAt && Date.parse(game.finishedAt) <= Date.parse(resetAt)) {\n        continue;\n    }\n\n    let total = game.correct + game.wrong + game.missed;\n\n    if (total > 0) {\n        let accuracy = game.correct / total * 100;\n        scores[game.player].push(accuracy);\n    }\n}\n\nlet averages = {};\n\nfor (let player = 1; player <= 4; player++) {\n    let recentGames = scores[player].slice(-5);\n\n    if (recentGames.length === 0) {\n        averages[player] = null;\n    } else {\n        let totalAccuracy = 0;\n\n        for (let accuracy of recentGames) {\n            totalAccuracy += accuracy;\n        }\n\n        averages[player] = totalAccuracy / recentGames.length;\n    }\n}\n\nmsg.payload = averages;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 1100,
+        "wires": [
+            [
+                "700fdced232b83f7",
+                "f11daeb85934bf73"
+            ]
+        ]
+    },
+    {
+        "id": "700fdced232b83f7",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 5",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "f11daeb85934bf73",
+        "type": "ui_template",
+        "z": "57b8cd761986566f",
+        "group": "d1314d7f53b41ade",
+        "name": "Leaderboard",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"Leaderboard\">\n    <h3>Challenger Leaderboard</h3>\n    <p>Average accuracy over each player's latest 5 games </p>\n\n    <div class=\"player-row\" ng-repeat=\"player in [1, 2, 3, 4]\">\n        <strong>Player {{player}}</strong>\n\n        <div class=\"bar-background\">\n            <div class=\"bar-fill\"\n                ng-style=\"{'width': (msg.payload[player]|| 0) + '%'}\">\n            </div>\n        </div>\n\n        <span ng-if=\"msg.payload && msg.payload[player] != null\">\n            {{msg.payload[player] | number:2}}%\n        </span>\n\n        <span ng-if=\"!msg.payload || msg.payload[player] == null\">\n                    No games yet\n        </span>\n    </div>\n</div>\n\n<style>\n    .Leaderboard {\n        padding : 16px;\n    }\n\n    .Leaderboard h3 {\n        margin: 0 0 8px;\n    }\n\n    .Leaderboard p {\n        margin: 0 0 16px;\n        font-size: 13px;\n    }\n\n    .player-row {\n        margin-bottom: 16px;\n    }\n\n    .bar-background {\n        height: 18px;\n        margin: 6px 0;\n        background: #d7dce5;\n        border-radius: 9px;\n        overflow: hidden;\n    }\n\n    .bar-fill {\n        height: 100%;\n        background: #4b7bec;\n        border-radius: 9px;\n    }\n</style>\n\n        ",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 490,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d6b6426eebc52c64",
+        "type": "ui_switch",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "label": "Sound",
+        "tooltip": "",
+        "group": "7af40e3fd5e22b29",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 110,
+        "y": 1260,
+        "wires": [
+            [
+                "6daa04dd4a88d03f"
+            ]
+        ]
+    },
+    {
+        "id": "6daa04dd4a88d03f",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Sound Commands",
+        "func": "if( msg.payload === true) {\n    msg.payload = \"SOUND,ON\\n\";\n\n} else if (msg.payload === false) {\n    msg.payload = \"SOUND,OFF\\n\";\n}\nelse {\n    return null;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 1260,
+        "wires": [
+            [
+                "be7b9f4398945c48",
+                "ffc6797f5a131cb5"
+            ]
+        ]
+    },
+    {
+        "id": "be7b9f4398945c48",
+        "type": "serial out",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "serial": "2213a0ac14112806",
+        "x": 520,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "ffc6797f5a131cb5",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "6a48db3a6ad55816",
+        "type": "ui_slider",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "label": "Darkness Threshold",
+        "tooltip": "",
+        "group": "7af40e3fd5e22b29",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "972",
+        "step": 1,
+        "className": "",
+        "x": 100,
+        "y": 1460,
+        "wires": [
+            [
+                "500114531144435b"
+            ]
+        ]
+    },
+    {
+        "id": "500114531144435b",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Darness Commands",
+        "func": "let value = Number(msg.payload);\n\nif(!Number.isInteger(value) || value < 0 || value > 972) {\n    return null;\n}\n\nmsg.payload = \"DARK,\" + value + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 1460,
+        "wires": [
+            [
+                "7c26df435e7abccc",
+                "dada2739ba7901a8"
+            ]
+        ]
+    },
+    {
+        "id": "7c26df435e7abccc",
+        "type": "serial out",
+        "z": "57b8cd761986566f",
+        "name": "Adruino",
+        "serial": "2213a0ac14112806",
+        "x": 580,
+        "y": 1460,
+        "wires": []
+    },
+    {
+        "id": "dada2739ba7901a8",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 7",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 1620,
+        "wires": []
+    },
+    {
+        "id": "33fa92419cd6a76c",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Process light",
+        "func": "let text = String(msg.payload).trim();\n\nlet match = text.match(/^LIGHT,(\\d+)$/);\n\nif(match === null) {\n    return null;\n}\n\nlet raw = Number(match[1]);\n\nif(raw < 0 || raw > 1023) {\n    return null;\n}\n\nmsg.payload = {\n    raw : raw,\n    percentage: raw/1023 *100\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 190,
+        "y": 260,
+        "wires": [
+            [
+                "a156b8a50e874146"
+            ]
+        ]
+    },
+    {
+        "id": "a156b8a50e874146",
+        "type": "ui_template",
+        "z": "57b8cd761986566f",
+        "group": "495db6677028848f",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div>\n    <strong>Room Light</strong>\n    <p>Raw reading: <span ng-bind=\"msg.payload.raw\"></span>/ 1023</p>\n    <p>Relative level:\n        <span ng-bind=\"msg.payload.percentage | number:1\"></span>%\n    </p> \n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 360,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b1bc8cdb8b2a5f8e",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Darkness Alert",
+        "func": "let text = String(msg.payload).trim();\n\nlet lightMatch = text.match(/^LIGHT,(\\d+)$/);\n\nlet thresholdMatch = text.match(/^Arduino threshold: (\\d+)$/);\n\nif( lightMatch !==null) {\n    let light = Number(lightMatch[1]);\n\n    if(light < 0|| light >1023) {\n        return null;\n    }\n\n    context.set(\"light\", light);\n\n}else if(thresholdMatch !== null) {\n    let threshold = Number(thresholdMatch[1]);\n\n    if(threshold < 0 || threshold > 973) {\n        return null;\n    }\n\n    context.set(\"threshold\", threshold);\n} else {\n    return null;\n}\n\nlet light = context.get(\"light\");\nlet threshold = context.get(\"threshold\");\n\nif(light === undefined || threshold === undefined) {\n    msg.payload = \"Move the threshold slider to set an alertt\";\n} else if (light < threshold) {\n    msg.payload = \"It's dark!\";\n} else {\n    msg.payload = \"Light level is above the threshold\"\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 100,
+        "y": 100,
+        "wires": [
+            [
+                "e39ebec96f5f3985"
+            ]
+        ]
+    },
+    {
+        "id": "e39ebec96f5f3985",
+        "type": "ui_text",
+        "z": "57b8cd761986566f",
+        "group": "495db6677028848f",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light Alert",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 260,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "a95c74ea99292090",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "find best results",
+        "func": "let best = {\n    1: null,\n    2: null,\n    3: null,\n    4: null\n};\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n    if (line.trim() === \"\") {\n        continue;\n    }\n\n    let game;\n\n    try{\n        game =JSON.parse(line);\n    } catch (error) {\n        continue;\n    }\n\n    if(game.mode !== \"CHALLENGER\" || ![1,2,3,4].includes(game.player)) {\n        continue;\n    }\n\n    let total = game.correct + game.wrong + game.missed;\n\n    if (total <= 0) {\n        continue;\n    }\n\n    let accuracy = game.correct /total * 100\n    let currentBest = best[game.player];\n\n    if(currentBest === null || accuracy > currentBest.accuracy) {\n        best[game.player] = {\n            accuracy: accuracy,\n            finishedAt: game.finishedAt\n        };\n    }\n }\n msg.payload = best;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 980,
+        "wires": [
+            [
+                "f74eeb87d7acdabe",
+                "1aee7751533a4461"
+            ]
+        ]
+    },
+    {
+        "id": "f74eeb87d7acdabe",
+        "type": "ui_template",
+        "z": "57b8cd761986566f",
+        "group": "d1314d7f53b41ade",
+        "name": "Best challenegr Results",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"best-results\">\n  <h3>Best Challenger results</h3>\n\n  <div class=\"best-player\" ng-repeat=\"id in [1, 2, 3, 4]\">\n    <strong ng-bind=\"'Player ' + id\"></strong>\n\n    <div ng-if=\"msg.payload && msg.payload[id]\">\n      Best accuracy:\n      <span ng-bind=\"(msg.payload[id].accuracy | number:2) + '%'\"></span>\n      <br>\n      Achieved:\n      <span ng-bind=\"msg.payload[id].finishedAt | date:'dd/MM/yyyy HH:mm'\"></span>\n    </div>\n\n    <div ng-if=\"!msg.payload || !msg.payload[id]\">\n      No games yet\n    </div>\n  </div>\n</div>\n\n<style>\n  .best-results {\n    padding: 16px;\n  }\n\n  .best-player {\n    margin-bottom: 16px;\n  }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 950,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1aee7751533a4461",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 8",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "a19e49a93f824038",
+        "type": "file in",
+        "z": "57b8cd761986566f",
+        "name": "reading",
+        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\game-history.jsonl",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 620,
+        "y": 1020,
+        "wires": [
+            [
+                "4552ae1b7dd03a39",
+                "a95c74ea99292090"
+            ]
+        ]
+    },
+    {
+        "id": "0a9657980d14773f",
+        "type": "ui_dropdown",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "label": "Whose stats?",
+        "tooltip": "",
+        "place": "Select option",
+        "group": "c1637d78b6af02de",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": true,
+        "options": [
+            {
+                "label": "Player 1",
+                "value": "1",
+                "type": "str"
+            },
+            {
+                "label": "Player 2",
+                "value": "2",
+                "type": "str"
+            },
+            {
+                "label": "Player 3",
+                "value": "3",
+                "type": "str"
+            },
+            {
+                "label": "Player 4",
+                "value": "4",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 160,
+        "y": 1680,
+        "wires": [
+            [
+                "b707b1b2c1b777a9"
+            ]
+        ]
+    },
+    {
+        "id": "e336a92aa0678220",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 1680,
+        "wires": []
+    },
+    {
+        "id": "b707b1b2c1b777a9",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Remeber reset choice",
+        "func": "flow.set(\"resetChoice\", msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1680,
+        "wires": [
+            [
+                "e336a92aa0678220"
+            ]
+        ]
+    },
+    {
+        "id": "7864ed3b6865c968",
+        "type": "ui_button",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "group": "c1637d78b6af02de",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset Statistics",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 240,
+        "y": 1760,
+        "wires": [
+            [
+                "d19f6f9230997a2c"
+            ]
+        ]
+    },
+    {
+        "id": "d19f6f9230997a2c",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Check reset choice",
+        "func": "let choice = flow.get(\"resetChoice\");\n\nif (!Array.isArray(choice) || choice.length === 0) {\n    node.warn(\"Choose at least one player first.\");\n    return null;\n}\n\nlet players;\n\nif (choice.includes(\"all\")) {\n    players = [1, 2, 3, 4];\n} else {\n    players = choice.filter(player => [1, 2, 3, 4].includes(player));\n}\n\nif (players.length === 0) {\n    node.warn(\"No valid players selected.\");\n    return null;\n}\n\nlet reset = {\n    players: players,\n    resetAt: new Date().toISOString()\n};\n\nmsg.payload = JSON.stringify(reset) + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 1760,
+        "wires": [
+            [
+                "7b6854f31c293a35"
+            ]
+        ]
+    },
+    {
+        "id": "7b6854f31c293a35",
+        "type": "file",
+        "z": "57b8cd761986566f",
+        "name": "Save stat resets",
+        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\statistics-reset.jsonl",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 660,
+        "y": 1760,
+        "wires": [
+            [
+                "f636b036a7a6f13f"
+            ]
+        ]
+    },
+    {
+        "id": "f636b036a7a6f13f",
+        "type": "file in",
+        "z": "57b8cd761986566f",
+        "name": "read resets",
+        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\statistics-reset.jsonl",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 870,
+        "y": 1760,
+        "wires": [
+            [
+                "86dbf2bfaa3f923d"
+            ]
+        ]
+    },
+    {
+        "id": "86dbf2bfaa3f923d",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Load reset times",
+        "func": "\nlet resetTimes = {\n    1: null,\n    2: null,\n    3: null,\n    4: null\n};\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n    if (line.trim() === \"\") {\n        continue;\n    }\n\n    let record;\n\n    try {\n        record = JSON.parse(line);\n    } catch (error) {\n        continue;\n    }\n\n    if (!Array.isArray(record.players) ||\n        typeof record.resetAt !== \"string\" ||\n        isNaN(Date.parse(record.resetAt))) {\n        continue;\n    }\n\n    for (let player of record.players) {\n        if ([1, 2, 3, 4].includes(player)) {\n            let previous = resetTimes[player];\n\n            if (previous === null ||\n                Date.parse(record.resetAt) > Date.parse(previous)) {\n                resetTimes[player] = record.resetAt;\n            }\n        }\n    }\n}\n\nflow.set(\"resetTimes\", resetTimes);\n\nmsg.payload = resetTimes;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 1760,
+        "wires": [
+            [
+                "d24ff030d111a39c",
+                "4c090be376e47c0e"
+            ]
+        ]
+    },
+    {
+        "id": "d24ff030d111a39c",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 1860,
+        "wires": []
+    },
+    {
+        "id": "951396f9811a0b6d",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Prepare life time chart",
+        "func": "let playerData = [[], [], [], []];\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n    if (line.trim() === \"\") {\n        continue;\n    }\n\n    let game;\n\n    try {\n        game = JSON.parse(line);\n    } catch (error) {\n        continue;\n    }\n\n    if (game.mode !== \"CHALLENGER\" ||\n        ![1, 2, 3, 4].includes(game.player)) {\n        continue;\n    }\n\n    let total = game.correct + game.wrong + game.missed;\n    let time = Date.parse(game.finishedAt);\n\n    if (total <= 0 || !Number.isFinite(time)) {\n        continue;\n    }\n\n    let accuracy = game.correct / total * 100;\n\n    playerData[game.player - 1].push({\n        x: time,\n        y: accuracy\n    });\n}\n\nfor (let points of playerData) {\n    points.sort((a, b) => a.x - b.x);\n}\n\nmsg.payload = [{\n    series: [\"Player 1\", \"Player 2\", \"Player 3\", \"Player 4\"],\n    data: playerData,\n    labels: [\"\"]\n}];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 1200,
+        "wires": [
+            [
+                "610defc1792c3195"
+            ]
+        ]
+    },
+    {
+        "id": "610defc1792c3195",
+        "type": "ui_chart",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "group": "d1314d7f53b41ade",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Lifetime Accuracy",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "DD/MM",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "1",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "604800",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#175582",
+            "#ca2ba7",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1150,
+        "y": 1220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "96c752682303ac59",
+        "type": "ui_slider",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "label": "Accuracy Target (%)",
+        "tooltip": "",
+        "group": "c1637d78b6af02de",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "100",
+        "step": 1,
+        "className": "",
+        "x": 860,
+        "y": 1340,
+        "wires": [
+            [
+                "230390bb1a2972cf"
+            ]
+        ]
+    },
+    {
+        "id": "230390bb1a2972cf",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Set Target",
+        "func": "\nlet target = Number(msg.payload);\n\nif (!Number.isFinite(target) || target < 0 || target > 100) {\n    return null;\n}\n\nflow.set(\"accuracyTarget\", target);\nmsg.payload = target;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 1340,
+        "wires": [
+            [
+                "5acd66893ccb38f8",
+                "4c090be376e47c0e"
+            ]
+        ]
+    },
+    {
+        "id": "5acd66893ccb38f8",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 11",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1220,
+        "y": 1340,
+        "wires": []
+    },
+    {
+        "id": "2ab5ca2d8149e32c",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Games below target",
+        "func": "let target = flow.get(\"accuracyTarget\");\n\nif (target === undefined) {\n    target = 60;\n}\n\nlet counts = {\n    1: 0,\n    2: 0,\n    3: 0,\n    4: 0\n};\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n    if (line.trim() === \"\") {\n        continue;\n    }\n\n    let game;\n\n    try {\n        game = JSON.parse(line);\n    } catch (error) {\n        continue;\n    }\n\n    if (game.mode !== \"CHALLENGER\" ||\n        ![1, 2, 3, 4].includes(game.player)) {\n        continue;\n    }\n\n    let total = game.correct + game.wrong + game.missed;\n\n    if (total <= 0) {\n        continue;\n    }\n\n    let accuracy = game.correct / total * 100;\n\n    if (accuracy < target) {\n        counts[game.player] += 1;\n    }\n}\n\nmsg.payload = {\n    target: target,\n    counts: counts\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 1440,
+        "wires": [
+            [
+                "aea401f3e1b170f3"
+            ]
+        ]
+    },
+    {
+        "id": "aea401f3e1b170f3",
+        "type": "ui_template",
+        "z": "57b8cd761986566f",
+        "group": "d1314d7f53b41ade",
+        "name": "display below target games",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"below-target\">\n  <h3>Lifetime games below target</h3>\n\n  <p>\n    Accuracy target:\n    <strong ng-bind=\"msg.payload.target\"></strong>%\n  </p>\n\n  <div ng-repeat=\"id in [1, 2, 3, 4]\">\n    <strong ng-bind=\"'Player ' + id\"></strong>:\n    <span ng-bind=\"msg.payload.counts[id]\"></span> games\n  </div>\n</div>\n\n<style>\n  .below-target {\n    padding: 16px;\n  }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1200,
+        "y": 1440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2213a0ac14112806",
+        "type": "serial-port",
+        "name": "Arduino",
+        "serialport": "COM6",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "495db6677028848f",
+        "type": "ui_group",
+        "name": "Sensors",
+        "tab": "9613912bd0e66f54",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d2c7fd23f54669c2",
+        "type": "ui_group",
+        "name": "ChallengerStats",
+        "tab": "9613912bd0e66f54",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d1314d7f53b41ade",
+        "type": "ui_group",
+        "name": "Leaderboard",
+        "tab": "5ff1da66aad3cab4",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7af40e3fd5e22b29",
+        "type": "ui_group",
+        "name": "Settings",
+        "tab": "9613912bd0e66f54",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c1637d78b6af02de",
+        "type": "ui_group",
+        "name": "Settings",
+        "tab": "5ff1da66aad3cab4",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "9613912bd0e66f54",
+        "type": "ui_tab",
+        "name": "Live Game",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5ff1da66aad3cab4",
+        "type": "ui_tab",
+        "name": "GameStats",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "0f2ef6575929165f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

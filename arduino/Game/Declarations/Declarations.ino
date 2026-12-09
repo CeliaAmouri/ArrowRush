@@ -81,6 +81,10 @@ int previousMode;
 int selectedMode =1;
 int selectedPlayer = 1;
 
+//Node-Red settings:
+bool soundEnabled = true;
+int darkThreshold = 100;
+
 
 
 //Arrow:
@@ -102,4 +106,51 @@ void sendLiveStats() {
   Serial.print(wrong);
   Serial.print(",");
   Serial.println(missed);
+}
+
+void checkSerialCommands() {
+
+  static char command[24];
+  static byte length =0;
+  static bool tooLong = false;
+
+  while (Serial.available() > 0) {
+    char character = Serial.read();
+
+    if(character == '\n') {
+      command[length] = '\0';
+
+      if(!tooLong) {
+        if(strcmp(command, "SOUND,ON") == 0) {
+          soundEnabled = true;
+          Serial.println("Arduino: sound ON");
+        
+      }else if (strcmp(command, "SOUND,OFF")== 0) {
+        soundEnabled = false;
+        Serial.println("Arduino: sound OFF");
+      }else {
+        int value;
+        char extra;
+
+        if(sscanf(command, "DARK,%d%c", &value, &extra) == 1 && value >= 0 && value <= 973) {
+          darkThreshold = value;
+          Serial.print("Arduino threshold: ");
+          Serial.println(darkThreshold);
+        }
+      }
+    }
+
+    length = 0;
+    tooLong = false;
+
+
+  }else if (character != '\r') {
+    if (length<sizeof(command) - 1 && !tooLong) {
+      command[length] = character;
+      length++;
+  }else {
+      tooLong = true;
+    }
+  }
+}
 }

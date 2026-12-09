@@ -7,7 +7,7 @@ void setup() {
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
 
-  lightIsDark = analogRead(lightSensor) < 100;
+  lightIsDark = analogRead(lightSensor) < darkThreshold;
 
   lcd.clear();
   lcd.setCursor(0, 0);
@@ -16,7 +16,9 @@ void setup() {
 
 
 void loop() {
+  checkSerialCommands();
   checkLight();
+  checkForPlayer();
 
   if (currentMode == waiting){
     checkForPlayer();
