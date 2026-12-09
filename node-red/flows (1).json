@@ -67,7 +67,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 2",
-        "active": false,
+        "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -75,8 +75,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 240,
-        "y": 540,
+        "x": 260,
+        "y": 520,
         "wires": []
     },
     {
@@ -453,6 +453,88 @@
         ]
     },
     {
+        "id": "d6b6426eebc52c64",
+        "type": "ui_switch",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "label": "Sound",
+        "tooltip": "",
+        "group": "7af40e3fd5e22b29",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 110,
+        "y": 1360,
+        "wires": [
+            [
+                "6daa04dd4a88d03f"
+            ]
+        ]
+    },
+    {
+        "id": "6daa04dd4a88d03f",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "function 2",
+        "func": "if( msg.payload === true) {\n    msg.payload = \"SOUND,ON\\n\";\n\n} else if (msg.payload === false) {\n    msg.payload = \"SOUND,OFF\\n\";\n}\nelse {\n    return null;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 1360,
+        "wires": [
+            [
+                "be7b9f4398945c48",
+                "ffc6797f5a131cb5"
+            ]
+        ]
+    },
+    {
+        "id": "be7b9f4398945c48",
+        "type": "serial out",
+        "z": "57b8cd761986566f",
+        "name": "",
+        "serial": "2213a0ac14112806",
+        "x": 420,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "ffc6797f5a131cb5",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 300,
+        "y": 1460,
+        "wires": []
+    },
+    {
         "id": "2213a0ac14112806",
         "type": "serial-port",
         "name": "Arduino",
@@ -506,6 +588,17 @@
         "className": ""
     },
     {
+        "id": "7af40e3fd5e22b29",
+        "type": "ui_group",
+        "name": "Settings",
+        "tab": "9613912bd0e66f54",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "9613912bd0e66f54",
         "type": "ui_tab",
         "name": "Live Game",
@@ -522,7 +615,7 @@
         "hidden": false
     },
     {
-        "id": "1e28bdcd37c20a3c",
+        "id": "3e612ed7a25d2d22",
         "type": "global-config",
         "env": [],
         "modules": {
