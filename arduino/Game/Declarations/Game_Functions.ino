@@ -62,6 +62,11 @@ void runFreeStyle() {
             lcd.setCursor(0,1);
             lcd.print("Score: ");
             lcd.print(correct);
+            Serial.print("END,");
+            Serial.print(selectedPlayer);
+            Serial.print(",FREESTYLE,");
+            Serial.println(correct);
+
             delay(5000);
             currentMode = waiting;
             checkForPlayer();
