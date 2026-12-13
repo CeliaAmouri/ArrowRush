@@ -93,15 +93,15 @@ void startArrow() {
   unsigned long elapsed = millis() - gameStart;
 
   if(elapsed < 15000) {
-    responseLimit = 2000;
+    responseLimit = 1500;
   } else if ( elapsed < 30000) {
-      responseLimit = 1200;
+      responseLimit = 1000;
   }  else if ( elapsed < 45000) {
-      responseLimit = 900;
+      responseLimit = 750;
   } else if ( elapsed < 60000) {
        responseLimit = 500;
   } else {
-    responseLimit = 350;
+    responseLimit = 275;
   }
   
   arrowDirection = random(0,4);
