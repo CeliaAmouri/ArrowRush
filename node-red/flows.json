@@ -22,7 +22,8 @@
                 "531fcfb13b57ac60",
                 "1340cac7d069e756",
                 "33fa92419cd6a76c",
-                "b1bc8cdb8b2a5f8e"
+                "b1bc8cdb8b2a5f8e",
+                "8375502cdce8131e"
             ]
         ]
     },
@@ -97,9 +98,9 @@
         "min": 0,
         "max": "100",
         "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
+            "#6b00d6",
+            "#466de2",
+            "#18bae2"
         ],
         "seg1": "",
         "seg2": "",
@@ -181,11 +182,11 @@
         "label": "Correct",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
-        "className": "",
-        "style": false,
+        "className": "<span style=\"color: #00e5ff; font-family: monospace; font-size: 24px; font-weight: bold;\">     {{msg.payload}} </span>",
+        "style": true,
         "font": "",
-        "fontSize": 16,
-        "color": "#000000",
+        "fontSize": "24",
+        "color": "#00e5ff",
         "x": 580,
         "y": 700,
         "wires": []
@@ -222,11 +223,11 @@
         "label": "Wrong",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
-        "className": "",
-        "style": false,
+        "className": "<span style=\"color: #ff6b8; font-family: monospace; font-size: 24px; font-weight: bold;\">     {{msg.payload}} </span>",
+        "style": true,
         "font": "",
-        "fontSize": 16,
-        "color": "#000000",
+        "fontSize": "24",
+        "color": "#ff6b85",
         "x": 510,
         "y": 760,
         "wires": []
@@ -263,12 +264,12 @@
         "label": "Missed",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
-        "className": "",
-        "style": false,
+        "className": "<span style=\"color: #ffb85c; font-family: monospace; font-size: 24px; font-weight: bold;\">     {{msg.payload}} </span>",
+        "style": true,
         "font": "",
-        "fontSize": 16,
-        "color": "#000000",
-        "x": 580,
+        "fontSize": "24",
+        "color": "#ffb85c",
+        "x": 620,
         "y": 820,
         "wires": []
     },
@@ -334,14 +335,14 @@
         "type": "file",
         "z": "57b8cd761986566f",
         "name": "game-history",
-        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\game-history.jsonl",
+        "filename": "Data/game-history.jsonl",
         "filenameType": "str",
         "appendNewline": false,
         "createDir": false,
         "overwriteFile": "false",
         "encoding": "none",
         "x": 450,
-        "y": 1020,
+        "y": 1000,
         "wires": [
             [
                 "a19e49a93f824038"
@@ -362,10 +363,10 @@
                 "vt": "str"
             }
         ],
-        "repeat": "",
+        "repeat": "1",
         "crontab": "",
         "once": true,
-        "onceDelay": "5",
+        "onceDelay": "0.1",
         "topic": "",
         "payload": "",
         "payloadType": "date",
@@ -373,7 +374,8 @@
         "y": 1100,
         "wires": [
             [
-                "f636b036a7a6f13f"
+                "f636b036a7a6f13f",
+                "debe510819154cb9"
             ]
         ]
     },
@@ -417,7 +419,7 @@
         "wires": [
             [
                 "700fdced232b83f7",
-                "f11daeb85934bf73"
+                "5b8e3142e2021b9e"
             ]
         ]
     },
@@ -434,8 +436,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 680,
-        "y": 1180,
+        "x": 900,
+        "y": 1160,
         "wires": []
     },
     {
@@ -447,14 +449,14 @@
         "order": 0,
         "width": 0,
         "height": 0,
-        "format": "<div class=\"Leaderboard\">\n    <h3>Challenger Leaderboard</h3>\n    <p>Average accuracy over each player's latest 5 games </p>\n\n    <div class=\"player-row\" ng-repeat=\"player in [1, 2, 3, 4]\">\n        <strong>Player {{player}}</strong>\n\n        <div class=\"bar-background\">\n            <div class=\"bar-fill\"\n                ng-style=\"{'width': (msg.payload[player]|| 0) + '%'}\">\n            </div>\n        </div>\n\n        <span ng-if=\"msg.payload && msg.payload[player] != null\">\n            {{msg.payload[player] | number:2}}%\n        </span>\n\n        <span ng-if=\"!msg.payload || msg.payload[player] == null\">\n                    No games yet\n        </span>\n    </div>\n</div>\n\n<style>\n    .Leaderboard {\n        padding : 16px;\n    }\n\n    .Leaderboard h3 {\n        margin: 0 0 8px;\n    }\n\n    .Leaderboard p {\n        margin: 0 0 16px;\n        font-size: 13px;\n    }\n\n    .player-row {\n        margin-bottom: 16px;\n    }\n\n    .bar-background {\n        height: 18px;\n        margin: 6px 0;\n        background: #d7dce5;\n        border-radius: 9px;\n        overflow: hidden;\n    }\n\n    .bar-fill {\n        height: 100%;\n        background: #4b7bec;\n        border-radius: 9px;\n    }\n</style>\n\n        ",
+        "format": "<div class=\"arcade-leaderboard\">\n    <div class=\"arcade-heading\">\n        <span class=\"arcade-tag\">CHALLENGER // RECENT STATS</span>\n        <h3>Player Accuracy</h3>\n        <p>Average accuracy over each player's latest 5 games</p>\n    </div>\n\n    <div class=\"arcade-player\" ng-repeat=\"entry in msg.payload track by entry.player\">\n\n        <div class=\"arcade-player-heading\">\n            <strong>PLAYER 0{{entry.player}}</strong>\n\n            <span class=\"arcade-score\"\n                  ng-if=\"entry.score != null\">\n                {{entry.score | number:2}}%\n            </span>\n\n            <span class=\"arcade-no-score\"\n                  ng-if=\"entry.score == null\">\n                No games yet\n            </span>\n        </div>\n\n        <div class=\"arcade-bar-background\">\n            <div class=\"arcade-bar-fill\" ng-style=\"{'width': (entry.score || 0) + '%'}\">\n            </div>\n        </div>\n\n    </div>\n</div>\n\n<style>\n    .arcade-leaderboard {\n        padding: 18px;\n        color: #e7f5ff;\n        background: #111a30;\n        border: 1px solid #293d62;\n        border-radius: 12px;\n        box-shadow: 0 0 18px rgba(0, 217, 255, 0.08);\n    }\n\n    .arcade-heading {\n        margin-bottom: 20px;\n    }\n\n    .arcade-tag {\n        color: #00d9ff;\n        font-size: 10px;\n        font-weight: bold;\n        letter-spacing: 2px;\n    }\n\n    .arcade-heading h3 {\n        margin: 8px 0 4px;\n        color: #ffffff;\n        font-size: 21px;\n    }\n\n    .arcade-heading p {\n        margin: 0;\n        color: #9daecb;\n        font-size: 12px;\n        line-height: 1.5;\n    }\n\n    .arcade-player {\n        padding: 12px;\n        margin-bottom: 10px;\n        background: #0b1326;\n        border: 1px solid #243554;\n        border-radius: 8px;\n    }\n\n    .arcade-player-heading {\n        display: flex;\n        justify-content: space-between;\n        align-items: center;\n        gap: 8px;\n        margin-bottom: 9px;\n    }\n\n    .arcade-player-heading strong {\n        color: #e7f5ff;\n        font-size: 12px;\n        letter-spacing: 1px;\n    }\n\n    .arcade-score {\n        color: #00e5ff;\n        font-size: 15px;\n        font-weight: bold;\n    }\n\n    .arcade-no-score {\n        color: #8998b4;\n        font-size: 11px;\n    }\n\n    .arcade-bar-background {\n        height: 8px;\n        background: #26334b;\n        border-radius: 10px;\n        overflow: hidden;\n    }\n\n    .arcade-bar-fill {\n        height: 100%;\n        background: linear-gradient(90deg, #745cff, #00e5ff);\n        border-radius: 10px;\n        box-shadow: 0 0 10px rgba(0, 229, 255, 0.7);\n        transition: width 0.5s ease;\n    }\n</style>",
         "storeOutMessages": true,
         "fwdInMessages": true,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 490,
-        "y": 1180,
+        "x": 930,
+        "y": 1240,
         "wires": [
             []
         ]
@@ -640,17 +642,17 @@
         "type": "ui_template",
         "z": "57b8cd761986566f",
         "group": "495db6677028848f",
-        "name": "",
+        "name": "Room light",
         "order": 1,
         "width": 0,
         "height": 0,
-        "format": "<div>\n    <strong>Room Light</strong>\n    <p>Raw reading: <span ng-bind=\"msg.payload.raw\"></span>/ 1023</p>\n    <p>Relative level:\n        <span ng-bind=\"msg.payload.percentage | number:1\"></span>%\n    </p> \n</div>",
+        "format": "<div class=\"light-card\">\n    <span class=\"light-tag\">SENSORS // ENVIRONMENT</span>\n    <h3>Room Light</h3>\n\n    <div class=\"light-value\">\n        <span ng-bind=\"msg.payload.percentage | number:1\"></span>%\n    </div>\n\n    <div class=\"light-label\">RELATIVE LIGHT LEVEL</div>\n\n    <div class=\"light-bar\">\n        <div class=\"light-fill\" ng-style=\"{'width': msg.payload.percentage + '%'}\">\n        </div>\n    </div>\n\n    <div class=\"light-raw\">\n        RAW READING:\n        <span ng-bind=\"msg.payload.raw\"></span> / 1023\n    </div>\n</div>\n\n<style>\n    .light-card {\n        padding: 18px;\n        color: #e7f5ff;\n        background: #111a30;\n        border: 1px solid #293d62;\n        border-radius: 12px;\n        font-family: \"Courier New\", monospace;\n        box-shadow: 0 0 18px rgba(0, 217, 255, 0.08);\n    }\n\n    .light-tag {\n        color: #00d9ff;\n        font-size: 10px;\n        font-weight: bold;\n        letter-spacing: 2px;\n    }\n\n    .light-card h3 {\n        margin: 8px 0 12px;\n        color: #ffffff;\n        font-size: 20px;\n    }\n\n    .light-value {\n        color: #00e5ff;\n        font-size: 28px;\n        font-weight: bold;\n    }\n\n    .light-label {\n        margin-top: 3px;\n        color: #9daecb;\n        font-size: 10px;\n        letter-spacing: 1px;\n    }\n\n    .light-bar {\n        height: 8px;\n        margin: 12px 0;\n        overflow: hidden;\n        background: #26334b;\n        border-radius: 10px;\n    }\n\n    .light-fill {\n        height: 100%;\n        background: linear-gradient(90deg, #745cff, #00e5ff);\n        border-radius: 10px;\n        transition: width 0.5s ease;\n    }\n\n    .light-raw {\n        color: #9daecb;\n        font-size: 11px;\n    }\n</style>",
         "storeOutMessages": true,
         "fwdInMessages": true,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 360,
+        "x": 370,
         "y": 260,
         "wires": [
             []
@@ -689,10 +691,10 @@
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "className": "",
-        "style": false,
+        "style": true,
         "font": "",
         "fontSize": 16,
-        "color": "#000000",
+        "color": "#00e5ff",
         "x": 260,
         "y": 100,
         "wires": []
@@ -710,7 +712,7 @@
         "finalize": "",
         "libs": [],
         "x": 680,
-        "y": 980,
+        "y": 920,
         "wires": [
             [
                 "f74eeb87d7acdabe",
@@ -722,18 +724,18 @@
         "id": "f74eeb87d7acdabe",
         "type": "ui_template",
         "z": "57b8cd761986566f",
-        "group": "d1314d7f53b41ade",
-        "name": "Best challenegr Results",
+        "group": "580581708329ed70",
+        "name": "Best challenegr Results// PB",
         "order": 1,
         "width": 0,
         "height": 0,
-        "format": "<div class=\"best-results\">\n  <h3>Best Challenger results</h3>\n\n  <div class=\"best-player\" ng-repeat=\"id in [1, 2, 3, 4]\">\n    <strong ng-bind=\"'Player ' + id\"></strong>\n\n    <div ng-if=\"msg.payload && msg.payload[id]\">\n      Best accuracy:\n      <span ng-bind=\"(msg.payload[id].accuracy | number:2) + '%'\"></span>\n      <br>\n      Achieved:\n      <span ng-bind=\"msg.payload[id].finishedAt | date:'dd/MM/yyyy HH:mm'\"></span>\n    </div>\n\n    <div ng-if=\"!msg.payload || !msg.payload[id]\">\n      No games yet\n    </div>\n  </div>\n</div>\n\n<style>\n  .best-results {\n    padding: 16px;\n  }\n\n  .best-player {\n    margin-bottom: 16px;\n  }\n</style>",
+        "format": "<div class=\"best-results\">\n  <div class=\"best-heading\">\n    <span class=\"best-tag\">CHALLENGER // LIFETIME RECORDS</span>\n    <h3>Personal Bests</h3>\n    <p>Each player's highest accuracy</p>\n  </div>\n\n  <div class=\"best-player\" ng-repeat=\"id in [1, 2, 3, 4]\">\n\n    <div class=\"best-player-heading\">\n      <strong ng-bind=\"'PLAYER 0' + id\"></strong>\n    </div>\n\n    <div ng-if=\"msg.payload && msg.payload[id]\">\n      <div class=\"best-label\">BEST ACCURACY</div>\n\n      <div class=\"best-score\"\n           ng-bind=\"(msg.payload[id].accuracy | number:2) + '%'\">\n      </div>\n\n      <div class=\"best-date\">\n        ACHIEVED:\n        <span ng-bind=\"msg.payload[id].finishedAt | date:'dd/MM/yyyy HH:mm'\"></span>\n      </div>\n    </div>\n\n    <div class=\"best-empty\" ng-if=\"!msg.payload || !msg.payload[id]\">\n      No games yet\n    </div>\n\n  </div>\n</div>\n\n<style>\n  .best-results {\n    padding: 18px;\n    color: #e7f5ff;\n    background: #111a30;\n    border: 1px solid #293d62;\n    border-radius: 12px;\n    box-shadow: 0 0 18px rgba(0, 217, 255, 0.08);\n    font-family: \"Courier New\", monospace;\n    letter-spacing: 0.5px;\n  }\n\n  .best-heading {\n    margin-bottom: 20px;\n  }\n\n  .best-tag {\n    color: #00d9ff;\n    font-size: 10px;\n    font-weight: bold;\n    letter-spacing: 2px;\n  }\n\n  .best-heading h3 {\n    margin: 8px 0 4px;\n    color: #ffffff;\n    font-size: 21px;\n  }\n\n  .best-heading p {\n    margin: 0;\n    color: #9daecb;\n    font-size: 12px;\n  }\n\n  .best-player {\n    padding: 14px;\n    margin-bottom: 10px;\n    background: #0b1326;\n    border: 1px solid #243554;\n    border-left: 3px solid #745cff;\n    border-radius: 8px;\n  }\n\n  .best-player-heading {\n    margin-bottom: 12px;\n  }\n\n  .best-player-heading strong {\n    color: #e7f5ff;\n    font-size: 12px;\n    letter-spacing: 1px;\n  }\n\n  .best-label {\n    color: #9daecb;\n    font-size: 10px;\n    letter-spacing: 1px;\n  }\n\n  .best-score {\n    margin: 4px 0 8px;\n    color: #00e5ff;\n    font-size: 25px;\n    font-weight: bold;\n  }\n\n  .best-date {\n    color: #9daecb;\n    font-size: 10px;\n    letter-spacing: 0.5px;\n  }\n\n  .best-empty {\n    color: #8998b4;\n    font-size: 12px;\n  }\n</style>",
         "storeOutMessages": true,
         "fwdInMessages": true,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 950,
+        "x": 960,
         "y": 980,
         "wires": [
             []
@@ -751,8 +753,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 740,
-        "y": 900,
+        "x": 880,
+        "y": 820,
         "wires": []
     },
     {
@@ -760,7 +762,7 @@
         "type": "file in",
         "z": "57b8cd761986566f",
         "name": "reading",
-        "filename": "C:\\Users\\C E L I A\\OneDrive - Thomas More\\IADI_PF\\GIT\\ArrowRush\\Data\\game-history.jsonl",
+        "filename": "Data/game-history.jsonl",
         "filenameType": "str",
         "format": "utf8",
         "chunk": false,
@@ -772,7 +774,9 @@
         "wires": [
             [
                 "4552ae1b7dd03a39",
-                "a95c74ea99292090"
+                "a95c74ea99292090",
+                "4ff1517bf78d6e8b",
+                "1a7640294ab05ece"
             ]
         ]
     },
@@ -829,7 +833,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 9",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -973,7 +977,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 10",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -1009,7 +1013,7 @@
         "type": "ui_chart",
         "z": "57b8cd761986566f",
         "name": "",
-        "group": "d1314d7f53b41ade",
+        "group": "46fd6b801a1604ba",
         "order": 2,
         "width": 0,
         "height": 0,
@@ -1029,10 +1033,10 @@
         "useOneColor": false,
         "useUTC": false,
         "colors": [
-            "#175582",
-            "#ca2ba7",
-            "#ff7f0e",
-            "#2ca02c",
+            "#08aff7",
+            "#6a01c1",
+            "#549d39",
+            "#e1884c",
             "#98df8a",
             "#d62728",
             "#ff9896",
@@ -1101,7 +1105,7 @@
         "type": "debug",
         "z": "57b8cd761986566f",
         "name": "debug 11",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -1136,12 +1140,12 @@
         "id": "aea401f3e1b170f3",
         "type": "ui_template",
         "z": "57b8cd761986566f",
-        "group": "d1314d7f53b41ade",
+        "group": "c1637d78b6af02de",
         "name": "display below target games",
         "order": 3,
         "width": 0,
         "height": 0,
-        "format": "<div class=\"below-target\">\n  <h3>Lifetime games below target</h3>\n\n  <p>\n    Accuracy target:\n    <strong ng-bind=\"msg.payload.target\"></strong>%\n  </p>\n\n  <div ng-repeat=\"id in [1, 2, 3, 4]\">\n    <strong ng-bind=\"'Player ' + id\"></strong>:\n    <span ng-bind=\"msg.payload.counts[id]\"></span> games\n  </div>\n</div>\n\n<style>\n  .below-target {\n    padding: 16px;\n  }\n</style>",
+        "format": "<div class=\"target-board\">\n  <div class=\"target-heading\">\n    <span class=\"target-tag\">CHALLENGER // LIFETIME STATS</span>\n    <h3>Below Target</h3>\n    <p>Games with accuracy below your selected target</p>\n  </div>\n\n  <div class=\"target-current\" ng-if=\"msg.payload\">\n    <span>ACCURACY TARGET</span>\n    <strong>{{msg.payload.target}}%</strong>\n  </div>\n\n  <div class=\"target-player\" ng-repeat=\"id in [1, 2, 3, 4]\">\n\n    <strong>PLAYER 0{{id}}</strong>\n\n    <div ng-if=\"msg.payload && msg.payload.counts\">\n      <span class=\"target-count\">{{msg.payload.counts[id]}}</span>\n      <span class=\"target-unit\">games</span>\n    </div>\n\n    <span class=\"target-waiting\"\n          ng-if=\"!msg.payload || !msg.payload.counts\">\n      Waiting for data\n    </span>\n  </div>\n</div>\n\n<style>\n  .target-board {\n    padding: 18px;\n    color: #e7f5ff;\n    background: #111a30;\n    border: 1px solid #293d62;\n    border-radius: 12px;\n    box-shadow: 0 0 18px rgba(0, 217, 255, 0.08);\n    font-family: \"Courier New\", monospace;\n  }\n\n  .target-heading {\n    margin-bottom: 20px;\n  }\n\n  .target-tag {\n    color: #00d9ff;\n    font-size: 10px;\n    font-weight: bold;\n    letter-spacing: 2px;\n  }\n\n  .target-heading h3 {\n    margin: 8px 0 4px;\n    color: #ffffff;\n    font-size: 21px;\n  }\n\n  .target-heading p {\n    margin: 0;\n    color: #9daecb;\n    font-size: 12px;\n    line-height: 1.5;\n  }\n\n  .target-current {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    gap: 10px;\n    padding: 12px;\n    margin-bottom: 12px;\n    color: #9daecb;\n    background: #172741;\n    border: 1px solid #36506e;\n    border-radius: 8px;\n    font-size: 11px;\n  }\n\n  .target-current strong {\n    color: #00e5ff;\n    font-size: 20px;\n  }\n\n  .target-player {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    gap: 10px;\n    padding: 12px;\n    margin-bottom: 10px;\n    background: #0b1326;\n    border: 1px solid #243554;\n    border-left: 3px solid #745cff;\n    border-radius: 8px;\n  }\n\n  .target-player strong {\n    font-size: 12px;\n    letter-spacing: 1px;\n  }\n\n  .target-count {\n    color: #00e5ff;\n    font-size: 18px;\n    font-weight: bold;\n  }\n\n  .target-unit,\n  .target-waiting {\n    color: #9daecb;\n    font-size: 11px;\n  }\n</style>",
         "storeOutMessages": true,
         "fwdInMessages": true,
         "resendOnRefresh": true,
@@ -1151,6 +1155,203 @@
         "y": 1440,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "8375502cdce8131e",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Freestyle result",
+        "func": "let text = String(msg.payload).trim();\n\nlet match = text.match(/^END,([1-4]),FREESTYLE,(\\d+)$/);\n\nif (match ===null) {\n    return null;\n}\n\nmsg.payload = {\n    player: Number(match[1]),\n    mode: \"FREESTYLE\",\n    score: Number(match[2]),\n    finishedAt: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 80,
+        "y": 1020,
+        "wires": [
+            [
+                "debe510819154cb9"
+            ]
+        ]
+    },
+    {
+        "id": "4ff1517bf78d6e8b",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Freestyle lifetime",
+        "func": "let best = {\n    1: null,\n    2: null,\n    3: null,\n    4: null\n};\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n    if (line.trim()=== \"\") {\n        continue;\n    }\n\n    let game;\n\n    try {\n        game = JSON.parse(line);\n    }catch (error) {\n        continue;\n    }\n\n    if( game.mode !== \"FREESTYLE\" || ![1,2,3,4].includes(game.player) || typeof game.score !== \"number\") {\n        continue;\n    }\n\n    if(best[game.player]=== null || game.score > best[game.player]) {\n        best[game.player] = game.score;\n    }\n}\n\nmsg.payload = best;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 1020,
+        "wires": [
+            [
+                "0b713ecb09f6245e"
+            ]
+        ]
+    },
+    {
+        "id": "1a7640294ab05ece",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "FS best : Reset",
+        "func": "let best = {\n    1: null,\n    2: null,\n    3: null,\n    4: null\n};\n\nlet resetTimes = flow.get(\"resetTimes\");\n\nif (resetTimes === undefined) {\n    node.warn(\"Reset times haven't loaded yet\")\n    return null;\n}\n\nlet lines = String(msg.payload).split(\"\\n\");\n\nfor (let line of lines) {\n    if (line.trim() === \"\") {\n        continue;\n    }\n\n    let game;\n\n    try{\n        game = JSON.parse(line);\n    } catch (error) {\n        continue;\n    }\n\n    if(game.mode !== \"FREESTYLE\" || ![1,2,3,4].includes(game.player) || typeof game.score !== \"number\") {\n        continue;\n    }\n\n    let resetAt = resetTimes[game.player];\n\n    if (resetAt && Date.parse(game.finishedAt) <= Date.parse(resetAt)) {\n        continue;\n    }\n\n    if (best[game.player] === null ||game.score > best[game.player]) {\n        best[game.player] = game.score;\n    }\n}\n\nmsg.payload = best;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1160,
+        "y": 1080,
+        "wires": [
+            [
+                "078a3d02c736fa5c",
+                "b8827212a159d100"
+            ]
+        ]
+    },
+    {
+        "id": "0b713ecb09f6245e",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Rank FS",
+        "func": "let best = msg.payload;\n\nlet players = [];\n\nfor (let player = 1; player <= 4; player++) {\n    players.push({\n        player: player,\n        score: best[player]\n    });\n}\n\nplayers.sort(function(a,b) {\n    if (a.score === null) return 1;\n    if (b.score === null) return -1;\n    if (a.score === null && b.score === null) return 0;\n\n    return b.score - a.score;\n});\n\nmsg.payload = players;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1280,
+        "y": 1020,
+        "wires": [
+            [
+                "7b163b293eb70a8e",
+                "1d8e652036120ee0"
+            ]
+        ]
+    },
+    {
+        "id": "7b163b293eb70a8e",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 12",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1460,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "1d8e652036120ee0",
+        "type": "ui_template",
+        "z": "57b8cd761986566f",
+        "group": "2a3e19a95fe3526d",
+        "name": "Free Style Lifetime",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"fs-board\">\n    <div class=\"fs-heading\">\n        <span class=\"fs-tag\">FREE STYLE // LIFETIME RECORDS</span>\n        <h3>Hall of Fame</h3>\n        <p>Highest number of arrows for each player</p>\n    </div>\n\n    <div class=\"fs-podium\">\n\n        <!-- Second place -->\n        <div class=\"fs-place fs-second\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[1]\">\n                <strong>PLAYER 0{{msg.payload[1].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[1].score !== null\">\n                    {{msg.payload[1].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[1].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">2</div>\n        </div>\n\n        <!-- First place -->\n        <div class=\"fs-place fs-first\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[0]\">\n                <div class=\"fs-trophy\" ng-if=\"msg.payload[0].score !== null\">🏆</div>\n                <strong>PLAYER 0{{msg.payload[0].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[0].score !== null\">\n                    {{msg.payload[0].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[0].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">1</div>\n        </div>\n\n        <!-- Third place -->\n        <div class=\"fs-place fs-third\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[2]\">\n                <strong>PLAYER 0{{msg.payload[2].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[2].score !== null\">\n                    {{msg.payload[2].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[2].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">3</div>\n        </div>\n\n        <!-- Fourth place -->\n        <div class=\"fs-place fs-fourth\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[3]\">\n                <strong>PLAYER 0{{msg.payload[3].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[3].score !== null\">\n                    {{msg.payload[3].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[3].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">4</div>\n        </div>\n\n    </div>\n</div>\n\n<style>\n    .fs-board {\n        padding: 18px;\n        color: #e7f5ff;\n        background: #111a30;\n        border: 1px solid #293d62;\n        border-radius: 12px;\n        box-shadow: 0 0 18px rgba(0, 217, 255, 0.08);\n        font-family: \"Courier New\", monospace;\n        text-align: center;\n    }\n\n    .fs-heading {\n        margin-bottom: 24px;\n        text-align: left;\n    }\n\n    .fs-tag {\n        color: #00d9ff;\n        font-size: 10px;\n        font-weight: bold;\n        letter-spacing: 2px;\n    }\n\n    .fs-heading h3 {\n        margin: 8px 0 4px;\n        color: #ffffff;\n        font-size: 21px;\n    }\n\n    .fs-heading p {\n        margin: 0;\n        color: #9daecb;\n        font-size: 12px;\n        line-height: 1.5;\n    }\n\n    .fs-podium {\n        display: flex;\n        align-items: flex-end;\n        justify-content: center;\n        gap: 5px;\n    }\n\n    .fs-place {\n        flex: 1;\n        min-width: 0;\n        font-size: 11px;\n    }\n\n    .fs-info strong {\n        color: #e7f5ff;\n        font-size: 10px;\n    }\n\n    .fs-score {\n        margin-top: 5px;\n        color: #00e5ff;\n        font-size: 15px;\n        font-weight: bold;\n    }\n\n    .fs-score span {\n        color: #9daecb;\n        font-size: 9px;\n    }\n\n    .fs-empty {\n        margin-top: 5px;\n        color: #8998b4;\n        font-size: 10px;\n    }\n\n    .fs-trophy {\n        margin-bottom: 5px;\n        font-size: 25px;\n    }\n\n    .fs-block {\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        margin-top: 10px;\n        color: #e7f5ff;\n        background: #172741;\n        border: 1px solid #3b5f82;\n        border-radius: 6px 6px 0 0;\n        font-size: 25px;\n        font-weight: bold;\n    }\n\n    .fs-first .fs-block {\n        height: 110px;\n        color: #080d1c;\n        background: linear-gradient(180deg, #00e5ff, #5775ed);\n        border-color: #00e5ff;\n        box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);\n    }\n\n    .fs-second .fs-block {\n        height: 85px;\n        border-color: #745cff;\n    }\n\n    .fs-third .fs-block {\n        height: 65px;\n        border-color: #498ab2;\n    }\n\n    .fs-fourth .fs-block {\n        height: 45px;\n        border-color: #36506e;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1390,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "078a3d02c736fa5c",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Rank recent fs",
+        "func": "let best = msg.payload;\n\nlet players = [];\n\nfor (let player = 1; player <= 4; player++) {\n    players.push({\n        player: player,\n        score: best[player]\n    });\n}\n\nplayers.sort(function (a, b) {\n    if (a.score === null) return 1;\n    if (b.score === null) return -1;\n    if (a.score === null && b.score === null) return 0;\n\n    return b.score - a.score;\n});\n\nmsg.payload = players;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1380,
+        "y": 1140,
+        "wires": [
+            [
+                "71d1fb0fcdfa1af5"
+            ]
+        ]
+    },
+    {
+        "id": "71d1fb0fcdfa1af5",
+        "type": "ui_template",
+        "z": "57b8cd761986566f",
+        "group": "b915f55f8cc57d69",
+        "name": "Free Style reset podium",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"fs-board\">\n    <div class=\"fs-heading\">\n        <span class=\"fs-tag\">FREE STYLE // RECENT STATS</span>\n        <h3>Current Champions</h3>\n        <p>Highest number of arrows for each player</p>\n    </div>\n\n    <div class=\"fs-podium\">\n\n        <div class=\"fs-place fs-second\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[1]\">\n                <strong>PLAYER 0{{msg.payload[1].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[1].score !== null\">\n                    {{msg.payload[1].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[1].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">2</div>\n        </div>\n\n        <div class=\"fs-place fs-first\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[0]\">\n                <div class=\"fs-trophy\" ng-if=\"msg.payload[0].score !== null\">🏆</div>\n                <strong>PLAYER 0{{msg.payload[0].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[0].score !== null\">\n                    {{msg.payload[0].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[0].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">1</div>\n        </div>\n\n        <div class=\"fs-place fs-third\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[2]\">\n                <strong>PLAYER 0{{msg.payload[2].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[2].score !== null\">\n                    {{msg.payload[2].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[2].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">3</div>\n        </div>\n\n        <div class=\"fs-place fs-fourth\">\n            <div class=\"fs-info\" ng-if=\"msg.payload && msg.payload[3]\">\n                <strong>PLAYER 0{{msg.payload[3].player}}</strong>\n                <div class=\"fs-score\" ng-if=\"msg.payload[3].score !== null\">\n                    {{msg.payload[3].score}} <span>arrows</span>\n                </div>\n                <div class=\"fs-empty\" ng-if=\"msg.payload[3].score === null\">\n                    No games yet\n                </div>\n            </div>\n            <div class=\"fs-block\">4</div>\n        </div>\n\n    </div>\n</div>\n\n<style>\n    .fs-board {\n        padding: 18px;\n        color: #e7f5ff;\n        background: #111a30;\n        border: 1px solid #293d62;\n        border-radius: 12px;\n        box-shadow: 0 0 18px rgba(0, 217, 255, 0.08);\n        font-family: \"Courier New\", monospace;\n        text-align: center;\n    }\n\n    .fs-heading {\n        margin-bottom: 24px;\n        text-align: left;\n    }\n\n    .fs-tag {\n        color: #00d9ff;\n        font-size: 10px;\n        font-weight: bold;\n        letter-spacing: 2px;\n    }\n\n    .fs-heading h3 {\n        margin: 8px 0 4px;\n        color: #ffffff;\n        font-size: 21px;\n    }\n\n    .fs-heading p {\n        margin: 0;\n        color: #9daecb;\n        font-size: 12px;\n        line-height: 1.5;\n    }\n\n    .fs-podium {\n        display: flex;\n        align-items: flex-end;\n        justify-content: center;\n        gap: 5px;\n    }\n\n    .fs-place {\n        flex: 1;\n        min-width: 0;\n        font-size: 11px;\n    }\n\n    .fs-info strong {\n        color: #e7f5ff;\n        font-size: 10px;\n    }\n\n    .fs-score {\n        margin-top: 5px;\n        color: #00e5ff;\n        font-size: 15px;\n        font-weight: bold;\n    }\n\n    .fs-score span {\n        color: #9daecb;\n        font-size: 9px;\n    }\n\n    .fs-empty {\n        margin-top: 5px;\n        color: #8998b4;\n        font-size: 10px;\n    }\n\n    .fs-trophy {\n        margin-bottom: 5px;\n        font-size: 25px;\n    }\n\n    .fs-block {\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        margin-top: 10px;\n        color: #e7f5ff;\n        background: #172741;\n        border: 1px solid #3b5f82;\n        border-radius: 6px 6px 0 0;\n        font-size: 25px;\n        font-weight: bold;\n    }\n\n    .fs-first .fs-block {\n        height: 110px;\n        color: #080d1c;\n        background: linear-gradient(180deg, #00e5ff, #5775ed);\n        border-color: #00e5ff;\n        box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);\n    }\n\n    .fs-second .fs-block {\n        height: 85px;\n        border-color: #745cff;\n    }\n\n    .fs-third .fs-block {\n        height: 65px;\n        border-color: #498ab2;\n    }\n\n    .fs-fourth .fs-block {\n        height: 45px;\n        border-color: #36506e;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1590,
+        "y": 1140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b8827212a159d100",
+        "type": "debug",
+        "z": "57b8cd761986566f",
+        "name": "debug 13",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1380,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "5b8e3142e2021b9e",
+        "type": "function",
+        "z": "57b8cd761986566f",
+        "name": "Rank reset accuracy",
+        "func": "let averages = msg.payload;\nlet players = [];\n\nfor (let player = 1; player <= 4; player++) {\n    players.push({\n        player: player,\n        score: averages[player]\n    });\n}\n\nplayers.sort(function (a, b) {\n    if (a.score == null && b.score == null) return 0;\n    if (a.score == null) return 1;\n    if (b.score == null) return -1;\n\n    return b.score - a.score;\n});\n\nmsg.payload = players;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 1200,
+        "wires": [
+            [
+                "f11daeb85934bf73"
+            ]
         ]
     },
     {
@@ -1198,7 +1399,7 @@
     {
         "id": "d1314d7f53b41ade",
         "type": "ui_group",
-        "name": "Leaderboard",
+        "name": "Challeneger Leaderboard",
         "tab": "5ff1da66aad3cab4",
         "order": 3,
         "disp": true,
@@ -1218,11 +1419,55 @@
         "className": ""
     },
     {
+        "id": "580581708329ed70",
+        "type": "ui_group",
+        "name": "Personal Best",
+        "tab": "59c54179478a8f72",
+        "order": 4,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "c1637d78b6af02de",
         "type": "ui_group",
         "name": "Settings",
         "tab": "5ff1da66aad3cab4",
         "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "46fd6b801a1604ba",
+        "type": "ui_group",
+        "name": "Challenger Lifetime",
+        "tab": "59c54179478a8f72",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2a3e19a95fe3526d",
+        "type": "ui_group",
+        "name": "Freestyle Lifetime",
+        "tab": "59c54179478a8f72",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b915f55f8cc57d69",
+        "type": "ui_group",
+        "name": "Freestyle Leaderboard",
+        "tab": "5ff1da66aad3cab4",
+        "order": 3,
         "disp": true,
         "width": 6,
         "collapse": false,
@@ -1239,13 +1484,21 @@
     {
         "id": "5ff1da66aad3cab4",
         "type": "ui_tab",
-        "name": "GameStats",
+        "name": "CurrentGameStats",
         "icon": "dashboard",
         "disabled": false,
         "hidden": false
     },
     {
-        "id": "0f2ef6575929165f",
+        "id": "59c54179478a8f72",
+        "type": "ui_tab",
+        "name": "LifetimeStats",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "bbb593d9ba88c41a",
         "type": "global-config",
         "env": [],
         "modules": {
